@@ -1,0 +1,49 @@
+{
+  "name": "solana-agent-guardrail",
+  "version": "0.2.0",
+  "description": "Zero-dependency, read-only transaction firewall for autonomous AI agents on Solana: decodes real wire-format transactions, enforces a human-owned policy, detects drain/approve/setAuthority/closeAccount/nonce/CPI anomalies and prompt-injected tool calls, and writes a hash-chained audit log. Never holds keys, never signs, never sends.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "solana-guardrail": "bin/guardrail.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:demo": "node scripts/build-demo.js",
+    "demo": "node bin/guardrail.js demo",
+    "test": "node scripts/build-demo.js && node --test \"test/unit/*.test.js\" \"test/attacks/*.test.js\" \"test/conformance/*.test.js\" \"test/cli/*.test.js\" \"test/security/*.test.js\" \"test/browser/*.test.js\" && npm run --silent test:legacy",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:attacks": "node --test \"test/attacks/*.test.js\"",
+    "test:conformance": "node --test \"test/conformance/*.test.js\"",
+    "test:cli": "node --test \"test/cli/*.test.js\"",
+    "test:security": "node --test \"test/security/*.test.js\"",
+    "test:browser": "node scripts/build-demo.js && node --test \"test/browser/*.test.js\"",
+    "test:legacy": "cd legacy/python-v0.1 && python3 -m unittest discover -s tests -t . 2>&1 | tail -4",
+    "test:live": "node --test --test-concurrency=1 \"test/live/*.test.js\""
+  },
+  "license": "MIT",
+  "keywords": [
+    "solana",
+    "ai-agent",
+    "guardrail",
+    "security",
+    "wallet",
+    "policy",
+    "firewall",
+    "prompt-injection"
+  ],
+  "devDependencies": {
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0"
+  }
+}

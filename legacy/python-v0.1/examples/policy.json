@@ -1,0 +1,16 @@
+{
+  "max_per_tx_lamports": 50000000,
+  "daily_budget_lamports": 100000000,
+  "min_reserve_lamports": 10000000,
+  "max_priority_fee_micro_lamports": 50000,
+  "allowed_destinations": [
+    "8mKstX3XgY5uHp65rX8rQpnmsLe4rqFT76jUndzD3ZdV",
+    "Dprd5tHwjjWr5WND3qvXjf6YtSp3MFGfH3h5QyNjtcB1"
+  ],
+  "allowed_programs": [
+    "11111111111111111111111111111111"
+  ],
+  "cooldown_seconds": 0,
+  "max_tx_per_day": 10,
+  "kill_switch": false
+}

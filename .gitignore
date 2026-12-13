@@ -1,3 +1,9 @@
+node_modules/
+*.log
+audit.jsonl
+*.audit.jsonl
+.env
+.env.*
 __pycache__/
 *.pyc
-audit.jsonl
+.DS_Store

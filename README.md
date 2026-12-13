@@ -1,137 +1,205 @@
 # Solana Agent Guardrail
 
-**A deterministic, read-only spending guardrail for autonomous Solana agents.**
-Before an AI agent is allowed to move funds, every *intent* it produces is checked against a
-human-written policy (per-tx cap, daily budget, destination/program allowlists, reserve floor,
-priority-fee cap, cooldown, tx-count limit, kill switch). Decisions are pure functions of their
-inputs, every decision is written to a hash-chained audit log, and the package **never holds
-keys, never signs and never sends a transaction**.
+**A zero-dependency, read-only transaction firewall that sits between an AI agent and its Solana signer.**
+The agent proposes; a human-owned policy decides. The guardrail decodes the *actual wire-format bytes* the agent wants signed
+(legacy and v0), enforces spend caps and allowlists, catches common wallet-drainer patterns (unlimited approve,
+SetAuthority, CloseAccount to a stranger, Assign, durable nonce, hidden instructions, priority-fee burns, lookup-table tricks),
+blocks prompt-injected or secret-leaking tool calls, compares a read-only `simulateTransaction` against what it decoded,
+and writes a deterministic SHA-256 hash-chained audit log.
 
-> Status: v0.1, prototype built during Superteam Vietnam's *Build Station: Winter Challenge*.
-> Tested offline (27 unit tests) and with live **read-only** calls to the public Solana devnet RPC.
-> No mainnet or devnet transaction has been sent by this code.
+It **never holds keys, never signs, never sends**.
+
+> Status: **v0.2**, built during Superteam Vietnam's *Build Station: Winter Challenge* (Developer Tooling).
+> v0.1 (Python, 27 tests, spend caps on agent "intents") is kept in [`legacy/python-v0.1/`](legacy/python-v0.1/) as the starting point.
+> Not audited. Read *Limitations* before using it with real funds.
+
+## 30-second quickstart
+
+```bash
+git clone <repo> && cd solana-agent-guardrail
+node bin/guardrail.js demo            # 18 attack + legit scenarios in one command, no install needed (Node >= 18)
+open docs/index.html                  # interactive demo, runs 100% offline in the browser
+npm install && npm test               # full suite (devDependencies are test oracles only; browser tests need Chrome)
+```
+
+Inspect any transaction:
+
+```bash
+node bin/guardrail.js inspect --tx @examples/tx-unlimited-approve.b64 --policy examples/policy.json --balance 1000000000
+# verdict: DENY
+#   - [critical] UNLIMITED_APPROVE (ix 0): unlimited (u64::MAX) delegate approval to HeRKo3...
+#   - [critical] APPROVE_UNKNOWN_DELEGATE (ix 0): token approval to non-allowlisted delegate HeRKo3...
+node bin/guardrail.js inspect --tx <base64> --policy my-policy.json --simulate devnet   # adds a real read-only simulation
+```
+
+Exit codes: `0` ALLOW, `2` DENY, `3` REVIEW (human approval), `1` error. Designed to drop into scripts and agent loops.
 
 ## Why
 
-Autonomous agents that can spend money need hard limits that do not depend on the model
-"behaving". The guardrail sits between the agent's planner and any signer: the planner proposes,
-the guardrail disposes, a human owns the policy.
+Agents that can spend need limits that do not depend on the model behaving. Prompt injection, hallucinated addresses and
+malicious transaction builders all end the same way: the signer is handed bytes nobody read. This project reads them.
 
 ## Architecture
 
-```
-                +-------------------+
- AI planner --> |  Intent (JSON)    |  "pay 0.02 SOL to X, prio fee 1000 µlamports/CU"
-                +---------+---------+
-                          |
-     +--------------------v---------------------+       +------------------------------+
-     |  RiskEngine.evaluate()  (pure, no I/O)   |<------|  Policy (human-owned JSON)   |
-     |  13 ordered rules -> Decision(reasons)   |       +------------------------------+
-     +----+------------------------------+------+
-          |                              ^
-          | Decision                     | WalletState (balance, median prio fee, time)
-          v                              |
- +--------+---------+         +----------+-----------------------+
- | AuditLog (JSONL, |         | ReadOnlyRpc (allowlisted methods)|---> public Solana RPC
- | SHA-256 chained) |         | sendTransaction => PermissionError|    (devnet / mainnet-beta)
- +------------------+         +----------------------------------+
-          ^
-          |   harness.run_dry(): live state in, decisions + simulated balance out
-          +-- mode = DRY_RUN_NO_SIGNATURE (nothing is signed or broadcast)
+```mermaid
+flowchart LR
+  LLM[AI agent / planner] -- tool call --> TB{Tool-call boundary<br/>injection + secret + provenance}
+  TB -- swap intent --> SW{Swap rules<br/>slippage, mint allowlist}
+  TB -- base64 tx --> DEC[Wire decoder<br/>legacy + v0 + ALT]
+  DEC --> IX[Instruction decoders<br/>System, SPL Token, Token-2022,<br/>ComputeBudget, Stake, Loader, Memo]
+  IX --> ENG{Policy engine<br/>pure + deterministic}
+  RPC[(Read-only RPC<br/>getBalance, simulateTransaction,<br/>lookup tables)] -. ctx .-> ENG
+  POL[/Human-owned policy JSON/] --> ENG
+  ENG -- ALLOW --> SIGN[Signer<br/>separate process / HSM / multisig]
+  ENG -- DENY / REVIEW --> HUMAN[Human]
+  ENG --> AUD[(Audit log<br/>SHA-256 chained JSONL)]
 ```
 
 | Module | Responsibility |
 |---|---|
-| `guardrail/policy.py` | Immutable, validated policy (the agent's mandate) |
-| `guardrail/intents.py` | What the agent wants to do (`transfer`, `program_call`) |
-| `guardrail/engine.py` | Deterministic rule evaluation + ledger (daily budget/count, UTC day rollover) |
-| `guardrail/rpc.py` | Read-only JSON-RPC adapter, method allowlist, retry with backoff |
-| `guardrail/audit.py` | Tamper-evident hash-chained JSONL log + verifier |
-| `guardrail/harness.py` | Dry-run loop: RPC state -> decisions -> simulated balance -> audit |
-| `guardrail/base58.py` | Dependency-free Base58 + 32-byte pubkey validation |
+| `src/tx.js` | Strict wire-format codec (legacy + v0): compact-u16, header invariants, duplicate keys, index bounds, 1232-byte limit, trailing bytes, program-id-from-lookup-table |
+| `src/decode.js` | Instruction decoders for programs that move value or change control |
+| `src/engine.js` | `Guardrail`: `evaluateTransaction`, `evaluateSwap`, `evaluateToolCall`; ledger with UTC day rollover |
+| `src/policy.js` | Validated, frozen policy; u64-safe BigInt amounts; unknown fields rejected (fail-closed) |
+| `src/injection.js` | Tool-call boundary: secret detectors, injection patterns, provenance/taint of addresses and amounts |
+| `src/rpc.js` | Read-only JSON-RPC adapter (method allowlist, `sigVerify:false` simulation, lookup-table resolution) |
+| `src/audit.js` | Canonical-JSON SHA-256 hash chain + verifier |
+| `src/scenarios.js` | 18 attack/legit scenarios shared by CLI, web demo and tests |
+| `bin/guardrail.js` | CLI: `demo`, `inspect`, `decode`, `check-tool`, `check-swap`, `verify-audit`, `policy-check` |
+| `docs/index.html` | Single-file offline web demo (generated by `scripts/build-demo.js`) |
 
-### Rules (evaluated in this fixed order; all failing reasons are reported)
+The same engine code runs in Node and in the browser (no Node APIs in `src/`, enforced by a test).
 
-`KILL_SWITCH`, `KIND_UNSUPPORTED`, `INVALID_DESTINATION`, `INVALID_AMOUNT`, `INVALID_PRIORITY_FEE`,
-`DESTINATION_NOT_ALLOWED`, `PROGRAM_NOT_ALLOWED`, `PER_TX_LIMIT`, `DAILY_BUDGET`, `DAILY_TX_COUNT`,
-`COOLDOWN`, `PRIORITY_FEE_CAP`, `RESERVE_FLOOR`.
+## Defense matrix
 
-Fee model used by `RESERVE_FLOOR`: `5,000 lamports base + priority_fee(µlamports/CU) × 200,000 CU / 1,000,000`
-(a conservative estimate; real CU usage varies by instruction).
+| Attack / failure mode | Rule code(s) | Severity | Covered by |
+|---|---|---|---|
+| Sweep wallet to unknown address | `DESTINATION_NOT_ALLOWED`, `PER_TX_LIMIT`, `RESERVE_FLOOR` | high | scenario `drain_wallet` |
+| Salami drain (many small payments) | `DAILY_BUDGET`, `DAILY_TX_COUNT`, `COOLDOWN` | high | `salami_drain`, engine tests |
+| Split drain inside one tx | `PER_TX_LIMIT` (outflow summed across instructions) | high | attack variant |
+| Unlimited / unknown-delegate approve | `UNLIMITED_APPROVE`, `APPROVE_UNKNOWN_DELEGATE`, `APPROVE_EXCEEDS_LIMIT`, `UNCHECKED_APPROVE` | critical | `unlimited_approve`, Token-2022 variant |
+| Token account ownership transfer | `AUTHORITY_CHANGE` (SetAuthority, nonce, stake) | critical | `set_authority`, conformance |
+| Close account, rent to attacker | `CLOSE_TO_FOREIGN` | critical | `close_to_attacker` |
+| Wallet reassigned to attacker program | `ACCOUNT_REASSIGN` (Assign, AssignWithSeed, Allocate) | critical | `assign_takeover` |
+| Program upgrade / authority change | `PROGRAM_UPGRADE_AUTHORITY` | critical | engine tests |
+| Smuggled unknown-program instruction | `PROGRAM_NOT_ALLOWED`, `SIGNER_EXPOSED_TO_UNKNOWN_PROGRAM` | critical | `hidden_instruction` |
+| Hidden CPI drain in an allowlisted program | `SIMULATION_REQUIRED` -> `SIMULATION_OUTFLOW_MISMATCH`, `TOKEN_SIMULATION_MISMATCH` | critical | `hidden_cpi_drain`, live devnet |
+| Priority-fee burn | `PRIORITY_FEE_CAP`, `DUPLICATE_COMPUTE_BUDGET` | high | `priority_fee_grief` |
+| Pre-signed durable-nonce tx (replay later) | `DURABLE_NONCE` | high | `durable_nonce`, conformance |
+| Destination hidden in lookup table | `LOOKUP_UNRESOLVED` (fail closed until resolved) | high | `unresolved_lookup`, conformance |
+| Mint hidden by unchecked Transfer | `UNCHECKED_TOKEN_TRANSFER` | high | attack variant |
+| Unknown / rug output token, unbounded slippage | `SWAP_OUTPUT_MINT_NOT_ALLOWED`, `SLIPPAGE_UNBOUNDED`, `SLIPPAGE_TOO_HIGH` | critical/high | `slippage_bomb` |
+| Prompt-injected destination or amount | `UNTRUSTED_VALUE_ORIGIN`, `UNTRUSTED_AMOUNT_ORIGIN`, `PROMPT_INJECTION_SIGNAL`, `UNPROVENANCED_ADDRESS` | critical/high | `prompt_injection` |
+| Key / seed exfiltration through a tool | `SECRET_EXFILTRATION` (`POSSIBLE_SECRET_OR_SIGNATURE` for signature-named fields) | critical | `secret_exfiltration` |
+| Parser confusion (truncated, trailing, oversized, bad header) | `TX_MALFORMED` | critical | every-prefix truncation test, 6,000-case fuzz |
+| Emergency stop | `KILL_SWITCH` | critical | engine + browser tests |
 
-## Quickstart
+53 distinct reason codes in total (`grep` them in `src/engine.js` and `src/injection.js`).
 
-Requires Python 3.10+; **no third-party dependencies**.
+Verdict: any critical/high reason -> **DENY**; only medium -> **REVIEW** (or DENY with `"strict": true`); none -> **ALLOW**.
+All reasons are reported, not just the first, so a human sees the full picture.
 
-```bash
-# 1) offline unit tests (no network)
-scripts/run_tests.sh
-
-# 2) live read-only check against public devnet RPC
-#    default address = System Program (always exists, holds ~1 lamport)
-scripts/live_smoke.sh                       # or: scripts/live_smoke.sh <YOUR_DEVNET_PUBKEY> devnet
-
-# 3) direct CLI
-python3 -m guardrail check --cluster devnet --address <PUBKEY> \
-  --policy examples/policy.json --intents examples/intents.json --audit audit.jsonl
-python3 -m guardrail verify-audit audit.jsonl
-```
-
-## Verified results (2026-12-13, UTC+7)
-
-Offline suite (`evidence/unit_tests_output.txt`):
-
-```
-----------------------------------------------------------------------
-Ran 27 tests in 0.009s
-
-OK
-{"ok": true, "records": 1, "first_bad_line": null}
-```
-
-Live read-only devnet run (`evidence/live_smoke_20261213_033508.json`, 03:35 UTC+7):
-slot `532384348`, address `11111111111111111111111111111111`, balance `1` lamport, median priority fee `0`.
-Result: **0 allowed / 5 denied**, every intent denied with `RESERVE_FLOOR` (the wallet is not funded),
-plus `DESTINATION_NOT_ALLOWED` and `PRIORITY_FEE_CAP` where expected. Audit chain verified: 5 records, ok.
-This is the intended fail-closed behaviour; with a funded devnet wallet the same examples produce
-2 allowed / 3 denied (covered by `tests/test_audit_harness.py::test_examples_end_to_end`).
-
-## Example policy
+## Policy
 
 ```json
 {
-  "max_per_tx_lamports": 50000000,
-  "daily_budget_lamports": 100000000,
-  "min_reserve_lamports": 10000000,
-  "max_priority_fee_micro_lamports": 50000,
-  "allowed_destinations": [
-    "8mKstX3XgY5uHp65rX8rQpnmsLe4rqFT76jUndzD3ZdV",
-    "Dprd5tHwjjWr5WND3qvXjf6YtSp3MFGfH3h5QyNjtcB1"
-  ],
-  "allowed_programs": [
-    "11111111111111111111111111111111"
-  ],
-  "cooldown_seconds": 0,
-  "max_tx_per_day": 10,
-  "kill_switch": false
+  "name": "demo-agent-policy",
+  "agent_wallet": "<agent pubkey>",
+  "max_per_tx_lamports": "50000000",
+  "daily_budget_lamports": "100000000",
+  "min_reserve_lamports": "10000000",
+  "max_priority_fee_lamports": "100000",
+  "max_tx_per_day": 20,
+  "max_instructions": 8,
+  "max_slippage_bps": 100,
+  "allowed_destinations": ["<vendor>", "<payroll>"],
+  "allowed_token_accounts": ["<vendor USDC token account>"],
+  "allowed_programs": ["11111111111111111111111111111111", "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr", "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"],
+  "token_limits": { "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": { "symbol": "USDC", "max_per_tx": "25000000", "daily_budget": "100000000" } }
 }
 ```
 
-Example destination keys are SHA-256-derived (`guardrail-example-0..2`) with no known owner.
+Optional flags (defaults in brackets): `kill_switch` [false], `denied_programs`, `allowed_delegates`, `cooldown_seconds` [0],
+`allow_durable_nonce` [false], `allow_authority_changes` [false], `allow_close_to_self` [true], `allow_unchecked_token_transfer` [false],
+`require_simulation_for_opaque_programs` [true], `require_agent_fee_payer` [true], `simulation_tolerance_lamports` [0],
+`allowed_tools`, `value_tools`, `strict` [false]. Amounts accept integers or decimal strings up to u64::MAX; negatives, NaN,
+floats and overflow are rejected. See [`examples/policy.json`](examples/policy.json).
+
+## SDK
+
+```js
+import { Guardrail, ReadOnlyRpc } from "solana-agent-guardrail";
+
+const guard = new Guardrail(policyJson);
+const rpc = new ReadOnlyRpc("devnet");
+
+async function guardedSign(base64Tx) {
+  const simulation = await rpc.simulate(base64Tx, guard.policy.agent_wallet);   // read-only, sigVerify:false
+  const d = guard.evaluateTransaction(base64Tx, { balanceLamports: simulation.preLamports, simulation });
+  if (!d.allowed) throw new Error(d.verdict + ": " + d.reasons.map((r) => r.code).join(", "));
+  return signer.signTransaction(base64Tx);  // your signer lives elsewhere; the guardrail never sees keys
+}
+
+guard.evaluateToolCall({ tool: "send_sol", args, userInstruction, untrustedContext: [{ source: "web", text: page }] });
+guard.evaluateSwap({ inputMint, outputMint, inAmount, quotedOutAmount, minOutAmount });
+```
+
+A runnable version with a mock signer: `node examples/agent-integration.js` (signer is called once out of three attempts).
+
+## Verified results (Asia/Saigon, 2026-12-13)
+
+All numbers below are copied from real runs on the build machine (8-core Intel Xeon, Node v24.22.3). Re-run them yourself.
+
+`npm test` -> **104/104 Node tests pass** + **27/27 legacy Python tests pass**:
+
+| Group | Tests | What it checks |
+|---|---|---|
+| unit | 46 | SHA-256 vs node:crypto (300 inputs), strict base64/base58, u64 bounds, codec invariants, every-prefix truncation, 16 structural attacks, 6,000-case fuzz (random + bit-flip; engine never throws), policy validation, every engine rule incl. boundaries, injection/secret detectors, audit tamper detection, read-only RPC |
+| attacks | 35 | 18 scenarios + 16 extra drainer variants + false-positive guard on legit actions |
+| conformance | 6 | Transactions built by the official `@solana/web3.js` 1.99.0 and `@solana/spl-token` 0.4.15 (System, ComputeBudget, Stake, Token, Token-2022, v0 + lookup tables) decode to identical accounts/flags/data; web3.js deserializes every tx our builder emits |
+| cli | 6 | exit codes, JSON output, audit persistence, refusal to append to a corrupt log, examples reproducible |
+| security | 4 | no keys/seeds/credentials in the repo, zero runtime deps, `src/` has no Node APIs, no signing, no network except `rpc.js`, write methods not allowlisted |
+| browser | 7 | real headless Chrome via DevTools protocol: clicks all 18 scenario buttons, Run all, custom tx inspector, kill switch, policy rejection, audit tamper detection, zero network requests, 0 JS errors |
+
+`node bin/guardrail.js demo` -> **15/15 attacks blocked, 3/3 legit actions allowed, 18/18 as expected**, 23 audit records, chain verified, ~21-24 ms wall time.
+
+`npm run test:live` (public devnet, read-only; evidence in [`evidence/live_devnet_latest.json`](evidence/live_devnet_latest.json)) -> 4/4 pass:
+- Parser conformance on **6 real recent devnet transactions** (our base64 decoding == RPC `json` encoding: keys, header, instructions, data; first signature == tx id).
+- Real `simulateTransaction`: a rent-exempt transfer (329,600 lamports, value queried live) from a funded devnet account -> **ALLOW**; simulated outflow 334,600 = 329,600 + 5,000 fee, exactly what the decoder explained.
+- Real failure modes caught: 1,000-lamport transfer to a new account -> `InsufficientFundsForRent` -> **DENY**; spending 2x the balance -> `InstructionError` -> **DENY** (`SIMULATION_FAILED` + caps).
+
+`node scripts/bench.js 5000` (single thread, includes audit hashing): p50 **64-77 us**, p99 **213-305 us**, ~**11,600-12,500 decisions/s** ([`evidence/bench_latest.json`](evidence/bench_latest.json)).
+
+## Limitations (honest)
+
+- **Off-chain guard.** If the agent process also holds the private key, it can bypass the guardrail. Put the key in a separate signer
+  (remote signer, HSM, multisig) whose only input is the guardrail's ALLOW. On-chain enforcement (e.g. multisig spending limits) is roadmap.
+- **CPIs are invisible to static decoding.** Opaque programs (DEX routers etc.) need the simulation hook; simulation is not execution and a
+  state/slot-dependent program can behave differently later. Allowlist only programs you trust.
+- **Prompt-injection defense is heuristic + provenance**, not a proof. It reliably stops values that come only from untrusted text and obvious
+  injection phrasing; it does not understand intent.
+- Token rules use token-account allowlists; ATA derivation is not re-computed. Fee model = 5,000 lamports/signature + priority fee.
+- The 18 scenarios are our own adversarial suite, not an external audit. Not audited. Use on devnet first.
 
 ## Roadmap
 
-- Plug a real signer *behind* the guardrail (e.g. a hardware/remote signer) — guardrail output becomes the only path to signing.
-- SPL-token intents (USDC transfers) with mint allowlist and per-mint budgets.
-- `simulateTransaction` pre-flight (read-only) for program calls.
-- Policy diff + human approval workflow; Telegram/X alert on denial spikes.
+1. Durable signer adapter (remote signer / Squads multisig) so ALLOW is the only path to a signature.
+2. Decoders for Jupiter / Raydium / Associated Token instructions to shrink the opaque surface.
+3. Policy diff + human-approval channel for REVIEW verdicts (Telegram/Slack), denial-spike alerts.
+4. Publish as an npm package and an MCP server so any agent framework can call it as a tool.
 
-## Safety & honesty notes
+## Repository layout
 
-- Read-only by construction: write methods are rejected before any network I/O (tested).
-- No keys, seeds or wallets are stored or required.
-- Built with AI coding assistance under human direction; all results above are reproducible with the scripts in this repo.
+```
+src/            engine, codec, decoders, policy, injection, audit, rpc (zero deps, browser-safe)
+bin/            CLI
+demo/ docs/     web demo source / generated single-file demo
+examples/       policy, sample attack txs, tool call, swap intents, agent integration
+test/           unit, attacks, conformance, cli, security, browser (CDP), live (devnet)
+evidence/       live devnet evidence, benchmark, demo screenshot
+legacy/         v0.1 Python prototype (starting point)
+```
 
 ## License
 
-MIT — see `LICENSE`.
+MIT. Built with AI coding assistance under human direction; every number above is reproducible from this repository.

@@ -1,0 +1,61 @@
+{
+  "cluster": "devnet",
+  "startedAt": "2026-12-13T09:53:02.743Z",
+  "checks": {
+    "version": "4.5.0",
+    "slot": 532583721,
+    "parserConformance": {
+      "comparedTransactions": 6,
+      "v0": 0,
+      "withLookups": 0,
+      "signatures": [
+        "2dBeyJ9fq3WTsbgQSwb8N5Ni6Y6AVvsGkieKtZcoud75Hvm7SuKECUa9WG87JUYcUZN8U8F1eEYv8Ua8KQUadDA3",
+        "4aR7ZwuyBovzYXPx4u4u1wFXN54UuYmGhSM1WHRcoyUTCsrbcALZWvcANcqCztrP7UrDqvuUPVsgQTYt3MUngUVb",
+        "2WUH3ikyHTcVe5DV8YvCJm3F3oxccQRerBqt6ua55Mtk2Lcnj9XEWo4TL1RtGdfrCr4A8TQ1TgDv1e26UgxbK8C4",
+        "5SZ2ug8HAhFssmGNs6AK5BNgZJ1SUPVyAaz87huUzeALAeAwPYtuQ82gLArLQ6QjUJQYadg9WGD1LVCmycfwJmrq",
+        "45LGQqNR5bCUzPbUrtQt2kQyksPBUcVATm2YTLJgQi3mfoAahk5u7E7i4anxU9ZRohfYYBP5kALPpTD36QAGgydP",
+        "4Kye63GeRTK86yTZVzrMQyxDE8qEC1caPh3GJJRY2ihEZKYxa8y6985nm9pRJjPNsPXExyHx4hzXdvks4Quf4KJL"
+      ]
+    },
+    "simulationTinyTransfer": {
+      "err": {
+        "InsufficientFundsForRent": {
+          "account_index": 1
+        }
+      },
+      "verdict": "DENY"
+    },
+    "simulation": {
+      "payer": "AVm1wwtnLtsdJSpgz8S2SfC4JDepipEwBpLYuHgQ25Yb",
+      "slot": 532583732,
+      "err": null,
+      "preLamports": "11968416010983",
+      "postLamports": "11968415676383",
+      "simulatedOutflow": "334600",
+      "decodedOutflow": "329600",
+      "fee": "5000",
+      "verdict": "ALLOW",
+      "codes": [],
+      "unitsConsumed": 150,
+      "transferLamports": "329600"
+    },
+    "simulationOverspend": {
+      "err": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1
+          }
+        ]
+      },
+      "verdict": "DENY",
+      "codes": [
+        "PER_TX_LIMIT",
+        "DAILY_BUDGET",
+        "RESERVE_FLOOR",
+        "SIMULATION_FAILED"
+      ]
+    }
+  },
+  "finishedAt": "2026-12-13T09:53:05.908Z"
+}

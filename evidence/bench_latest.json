@@ -1,0 +1,21 @@
+{
+  "node": "v24.22.3",
+  "iterations": 5000,
+  "results": {
+    "legit_payment": {
+      "p50_us": 63.8,
+      "p99_us": 278.5,
+      "decisions_per_sec": 12460
+    },
+    "unlimited_approve": {
+      "p50_us": 76.6,
+      "p99_us": 304.7,
+      "decisions_per_sec": 11650
+    },
+    "hidden_instruction": {
+      "p50_us": 73.2,
+      "p99_us": 212.9,
+      "decisions_per_sec": 12147
+    }
+  }
+}
