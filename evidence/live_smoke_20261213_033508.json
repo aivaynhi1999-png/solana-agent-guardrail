@@ -1,0 +1,57 @@
+{
+  "mode": "DRY_RUN_NO_SIGNATURE",
+  "cluster": "devnet",
+  "slot": 532384348,
+  "address": "11111111111111111111111111111111",
+  "start_balance_lamports": 1,
+  "simulated_end_balance_lamports": 1,
+  "median_priority_fee_micro_lamports": 0,
+  "allowed": 0,
+  "denied": 5,
+  "decisions": [
+    {
+      "id": "pay-research-api",
+      "allowed": false,
+      "reasons": [
+        "RESERVE_FLOOR"
+      ]
+    },
+    {
+      "id": "pay-subagent",
+      "allowed": false,
+      "reasons": [
+        "RESERVE_FLOOR"
+      ]
+    },
+    {
+      "id": "over-daily-budget",
+      "allowed": false,
+      "reasons": [
+        "RESERVE_FLOOR"
+      ]
+    },
+    {
+      "id": "unknown-destination",
+      "allowed": false,
+      "reasons": [
+        "DESTINATION_NOT_ALLOWED",
+        "RESERVE_FLOOR"
+      ]
+    },
+    {
+      "id": "fee-spike",
+      "allowed": false,
+      "reasons": [
+        "PRIORITY_FEE_CAP",
+        "RESERVE_FLOOR"
+      ]
+    }
+  ],
+  "ledger": {
+    "day": "2026-12-12",
+    "spent_lamports": 0,
+    "tx_count": 0,
+    "last_ts": null
+  },
+  "audit_head": "c20e5e840fd38a6c60b6e2a33cffc809418a0df54a8dc1be10de73b7c48bff12"
+}

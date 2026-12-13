@@ -1,0 +1,33 @@
+test_chain_and_tamper_detection (tests.test_audit_harness.TestAudit.test_chain_and_tamper_detection) ... ok
+test_cli_verify_audit (tests.test_audit_harness.TestHarness.test_cli_verify_audit) ... ok
+test_deterministic_reports (tests.test_audit_harness.TestHarness.test_deterministic_reports) ... ok
+test_examples_end_to_end (tests.test_audit_harness.TestHarness.test_examples_end_to_end) ... ok
+test_unfunded_wallet_denies_everything (tests.test_audit_harness.TestHarness.test_unfunded_wallet_denies_everything) ... ok
+test_known_pubkeys (tests.test_base58.TestBase58.test_known_pubkeys) ... ok
+test_rejects_bad (tests.test_base58.TestBase58.test_rejects_bad) ... ok
+test_roundtrip (tests.test_base58.TestBase58.test_roundtrip) ... ok
+test_system_program_is_32_zero_bytes (tests.test_base58.TestBase58.test_system_program_is_32_zero_bytes) ... ok
+test_allow_happy_path (tests.test_engine.TestEngine.test_allow_happy_path) ... ok
+test_commit_only_on_allow (tests.test_engine.TestEngine.test_commit_only_on_allow) ... ok
+test_cooldown (tests.test_engine.TestEngine.test_cooldown) ... ok
+test_daily_budget_and_count (tests.test_engine.TestEngine.test_daily_budget_and_count) ... ok
+test_day_rollover_resets_budget (tests.test_engine.TestEngine.test_day_rollover_resets_budget) ... ok
+test_determinism (tests.test_engine.TestEngine.test_determinism) ... ok
+test_each_rule (tests.test_engine.TestEngine.test_each_rule) ... ok
+test_policy_validation (tests.test_engine.TestEngine.test_policy_validation) ... ok
+test_priority_fee_pricing (tests.test_engine.TestEngine.test_priority_fee_pricing) ... ok
+test_reserve_floor_counts_fees (tests.test_engine.TestEngine.test_reserve_floor_counts_fees) ... ok
+test_balance_and_slot (tests.test_rpc.TestRpc.test_balance_and_slot) ... ok
+test_cluster_alias (tests.test_rpc.TestRpc.test_cluster_alias) ... ok
+test_gives_up_after_retries (tests.test_rpc.TestRpc.test_gives_up_after_retries) ... ok
+test_invalid_pubkey_rejected_before_io (tests.test_rpc.TestRpc.test_invalid_pubkey_rejected_before_io) ... ok
+test_priority_fee_median (tests.test_rpc.TestRpc.test_priority_fee_median) ... ok
+test_refuses_write_methods_without_io (tests.test_rpc.TestRpc.test_refuses_write_methods_without_io) ... ok
+test_retries_network_errors (tests.test_rpc.TestRpc.test_retries_network_errors) ... ok
+test_rpc_error_not_retried (tests.test_rpc.TestRpc.test_rpc_error_not_retried) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.009s
+
+OK
+{"ok": true, "records": 1, "first_bad_line": null}

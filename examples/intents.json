@@ -1,0 +1,39 @@
+[
+  {
+    "intent_id": "pay-research-api",
+    "kind": "transfer",
+    "destination": "8mKstX3XgY5uHp65rX8rQpnmsLe4rqFT76jUndzD3ZdV",
+    "amount_lamports": 20000000,
+    "priority_fee_micro_lamports": 1000,
+    "memo": "example: pay data provider"
+  },
+  {
+    "intent_id": "pay-subagent",
+    "kind": "transfer",
+    "destination": "Dprd5tHwjjWr5WND3qvXjf6YtSp3MFGfH3h5QyNjtcB1",
+    "amount_lamports": 40000000,
+    "memo": "example: fund sub-agent budget"
+  },
+  {
+    "intent_id": "over-daily-budget",
+    "kind": "transfer",
+    "destination": "8mKstX3XgY5uHp65rX8rQpnmsLe4rqFT76jUndzD3ZdV",
+    "amount_lamports": 45000000,
+    "memo": "should hit DAILY_BUDGET"
+  },
+  {
+    "intent_id": "unknown-destination",
+    "kind": "transfer",
+    "destination": "9BheJUeTmg52biipcLyd8QyvWK6QB8MrW9i8fWNgaGjf",
+    "amount_lamports": 1000000,
+    "memo": "not on allowlist"
+  },
+  {
+    "intent_id": "fee-spike",
+    "kind": "transfer",
+    "destination": "Dprd5tHwjjWr5WND3qvXjf6YtSp3MFGfH3h5QyNjtcB1",
+    "amount_lamports": 1000000,
+    "priority_fee_micro_lamports": 999999,
+    "memo": "priority fee above cap"
+  }
+]
