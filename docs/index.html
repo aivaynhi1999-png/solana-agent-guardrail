@@ -1390,6 +1390,55 @@ class ReadOnlyRpc {
     }
     return out;
   }
+
+  async getSlot() {
+    return await this.call("getSlot", [{ commitment: "confirmed" }]);
+  }
+
+  /** Pre-state for the preflight diff. Read-only getMultipleAccounts, base64 data. */
+  async getMultipleAccounts(pubkeys) {
+    if (!Array.isArray(pubkeys) || pubkeys.length === 0) return { slot: null, accounts: [] };
+    if (pubkeys.length > 100) throw new RpcError("getMultipleAccounts supports at most 100 addresses");
+    for (const k of pubkeys) if (!isPubkey(k)) throw new RpcError("invalid pubkey");
+    const r = await this.call("getMultipleAccounts", [pubkeys, { encoding: "base64", commitment: "confirmed" }]);
+    return {
+      slot: r.context && r.context.slot,
+      accounts: (r.value || []).map((acct) => acct ? {
+        lamports: BigInt(acct.lamports),
+        owner: acct.owner,
+        data: acct.data && acct.data[0] ? fromBase64(acct.data[0]) : new Uint8Array(),
+        executable: !!acct.executable,
+      } : null),
+    };
+  }
+
+  /**
+   * Read-only simulation that returns the post-state of the requested accounts.
+   * sigVerify is always false: this process never holds keys and never sends.
+   */
+  async simulateAccounts(base64Tx, addresses) {
+    if (!Array.isArray(addresses) || addresses.length === 0) throw new RpcError("simulateAccounts needs at least one address");
+    if (addresses.length > 20) throw new RpcError("simulateAccounts watches at most 20 addresses");
+    for (const k of addresses) if (!isPubkey(k)) throw new RpcError("invalid pubkey");
+    const r = await this.call("simulateTransaction", [base64Tx, {
+      encoding: "base64", sigVerify: false, replaceRecentBlockhash: true, commitment: "confirmed",
+      accounts: { encoding: "base64", addresses },
+    }]);
+    const v = r.value || {};
+    const accounts = Array.isArray(v.accounts) ? v.accounts.map((acct) => acct ? {
+      lamports: BigInt(acct.lamports),
+      owner: acct.owner,
+      data: acct.data && acct.data[0] ? fromBase64(acct.data[0]) : new Uint8Array(),
+      executable: !!acct.executable,
+    } : null) : null;
+    return {
+      err: v.err || null,
+      logs: v.logs || [],
+      unitsConsumed: v.unitsConsumed ?? null,
+      slot: r.context && r.context.slot,
+      accounts,
+    };
+  }
 }
 
 return { "CLUSTERS": CLUSTERS, "READ_ONLY_METHODS": READ_ONLY_METHODS, "RpcError": RpcError, "ReadOnlyRpc": ReadOnlyRpc };

@@ -1,0 +1,18 @@
+{
+  "name": "preflight-devnet-policy",
+  "agent_wallet": "22SVaGYVuUwvEEzwqgsD9jzcR8LkX7vgwxEkatRfTsEZ",
+  "max_per_tx_lamports": "50000000",
+  "daily_budget_lamports": "100000000",
+  "min_reserve_lamports": "10000000",
+  "max_priority_fee_lamports": "100000",
+  "allowed_destinations": [
+    "9CfgYeLpJKNmYJ26Det6FqrzYVyKpWKZmXGvchDMEvZs"
+  ],
+  "allowed_programs": [
+    "11111111111111111111111111111111",
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+  ],
+  "allowed_token_accounts": [
+    "9CfgYeLpJKNmYJ26Det6FqrzYVyKpWKZmXGvchDMEvZs"
+  ]
+}

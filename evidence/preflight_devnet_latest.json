@@ -1,0 +1,91 @@
+{
+  "cluster": "https://api.devnet.solana.com",
+  "startedAt": "2026-12-24T22:45:13.564Z",
+  "mode": "READ_ONLY_NO_SIGNATURE",
+  "checks": {
+    "network": {
+      "slotAtStart": 536739376,
+      "blockhashAtBuild": "HzFPe8U2BnFrZDvgT3rpF1zk6Ah64AqBjHjpdMe9cQLE",
+      "rpc": "https://api.devnet.solana.com"
+    },
+    "unlimitedApprove": {
+      "slot": 536739376,
+      "latestBlockhash": "HzFPe8U2BnFrZDvgT3rpF1zk6Ah64AqBjHjpdMe9cQLE",
+      "display": "BLOCK",
+      "engineVerdict": "DENY",
+      "diffCodes": [
+        "TOKEN_DELEGATE_CHANGED"
+      ],
+      "simulationErr": null,
+      "delegate": [
+        {
+          "account": "2FS9hL3YpcMAnCeQx4k9HkoDRtk8WeNYmyqzwKFqhB1v",
+          "field": "token amount",
+          "before": "1000216900322",
+          "after": "1000216900322",
+          "changed": false
+        },
+        {
+          "account": "2FS9hL3YpcMAnCeQx4k9HkoDRtk8WeNYmyqzwKFqhB1v",
+          "field": "delegate",
+          "before": "none",
+          "after": "HeRKo3KmthpLtujZFc3kywLBZ9g5dM2DZoLXrrUhmZij",
+          "changed": true
+        },
+        {
+          "account": "2FS9hL3YpcMAnCeQx4k9HkoDRtk8WeNYmyqzwKFqhB1v",
+          "field": "delegated amount",
+          "before": "0",
+          "after": "18446744073709551615",
+          "changed": true
+        }
+      ],
+      "walletLamports": [
+        {
+          "account": "22SVaGYVuUwvEEzwqgsD9jzcR8LkX7vgwxEkatRfTsEZ",
+          "field": "lamports",
+          "before": "8558962996",
+          "after": "8558957996",
+          "changed": true
+        }
+      ]
+    },
+    "setAuthority": {
+      "slot": 536739377,
+      "latestBlockhash": "2bsYYhixab5JZEzWyWPB8r53jyBZFuP2x76FkYrGYD1h",
+      "display": "BLOCK",
+      "engineVerdict": "DENY",
+      "diffCodes": [
+        "TOKEN_OWNER_CHANGED"
+      ],
+      "simulationErr": null,
+      "tokenOwner": [
+        {
+          "account": "2FS9hL3YpcMAnCeQx4k9HkoDRtk8WeNYmyqzwKFqhB1v",
+          "field": "token owner",
+          "before": "22SVaGYVuUwvEEzwqgsD9jzcR8LkX7vgwxEkatRfTsEZ",
+          "after": "HeRKo3KmthpLtujZFc3kywLBZ9g5dM2DZoLXrrUhmZij",
+          "changed": true
+        }
+      ]
+    },
+    "legitTransfer": {
+      "slot": 536739377,
+      "latestBlockhash": "2bsYYhixab5JZEzWyWPB8r53jyBZFuP2x76FkYrGYD1h",
+      "display": "ALLOW",
+      "engineVerdict": "ALLOW",
+      "diffCodes": [],
+      "simulationErr": null,
+      "walletLamports": [
+        {
+          "account": "22SVaGYVuUwvEEzwqgsD9jzcR8LkX7vgwxEkatRfTsEZ",
+          "field": "lamports",
+          "before": "8558962996",
+          "after": "8557957996",
+          "changed": true
+        }
+      ]
+    }
+  },
+  "finishedAt": "2026-12-24T22:45:14.039Z"
+}

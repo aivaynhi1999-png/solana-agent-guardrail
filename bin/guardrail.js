@@ -2,6 +2,7 @@
 // solana-guardrail CLI. Read-only: never loads keys, never signs, never sends.
 import { readFileSync, writeFileSync, appendFileSync, existsSync } from "node:fs";
 import { Guardrail, AuditLog, verifyAudit, decodeTransaction, decodeInstruction, ReadOnlyRpc, SCENARIOS, runScenario, DEMO_POLICY, normalizePolicy } from "../src/index.js";
+import { runPreflight, formatPreflight } from "../src/preflight.js";
 
 const argv = process.argv.slice(2);
 const cmd = argv[0];
@@ -35,6 +36,7 @@ const HELP = [
   "",
   "  demo [--json] [--audit audit.jsonl]           run 18 attack/legit scenarios in one command",
   "  inspect --tx <base64|@file> [--policy p.json] [--balance LAMPORTS] [--simulate devnet] [--audit f] [--json]",
+  "  preflight --tx <base64|@file> [--policy p.json] [--cluster devnet] [--json]   before/after account diff via read-only simulation",
   "  decode --tx <base64|@file>                    decode a wire-format transaction (legacy/v0)",
   "  check-tool --call call.json [--policy p.json] check an agent tool call (prompt injection / secrets)",
   "  check-swap --intent swap.json [--policy p.json]",
@@ -102,6 +104,16 @@ async function main() {
       const d = g.evaluateTransaction(tx, ctx);
       if (flag("json")) console.log(jsonOut(d)); else printDecision(d);
       process.exitCode = exitFor(d.verdict);
+      return;
+    }
+    case "preflight": {
+      const tx = readArg(opt("tx"));
+      if (!tx) throw new Error("--tx is required");
+      const g = makeGuardrail(opt("policy"));
+      const rpc = new ReadOnlyRpc(opt("cluster", "devnet"));
+      const report = await runPreflight(rpc, g, tx);
+      if (flag("json")) console.log(jsonOut(report)); else console.log(formatPreflight(report));
+      process.exitCode = exitFor(report.verdict);
       return;
     }
     case "decode": {
