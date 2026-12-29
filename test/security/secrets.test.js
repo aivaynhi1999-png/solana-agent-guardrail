@@ -49,13 +49,22 @@ test("zero runtime dependencies", () => {
 });
 
 test("core is browser-safe and read-only by construction", () => {
-  const src = readdirSync(join(root, "src")).filter((f) => f.endsWith(".js"));
+  // The decision core stays browser-safe and keyless. src/isolated-signer.js is the separate Node signer
+  // boundary (Milestone 1): it alone may import node:crypto, and it is checked separately below.
+  const SIGNER = "isolated-signer.js";
+  const src = readdirSync(join(root, "src")).filter((f) => f.endsWith(".js") && f !== SIGNER);
   for (const f of src) {
     const t = readFileSync(join(root, "src", f), "utf8");
     for (const m of t.matchAll(/^import .* from "([^"]+)";/gm)) assert.ok(m[1].startsWith("./"), f + " imports " + m[1]);
     assert.ok(!/require\(|process\.|Keypair|nacl|\.sign\(|signTransaction|secretKey\b/.test(t), f + " must not touch keys or node globals");
     if (f !== "rpc.js") assert.ok(!/fetch\(/.test(t), f + " must not do network I/O");
   }
+  const signer = readFileSync(join(root, "src", SIGNER), "utf8");
+  for (const m of signer.matchAll(/^import .* from "([^"]+)";/gm)) assert.ok(m[1].startsWith("./") || m[1] === "node:crypto", SIGNER + " imports " + m[1]);
+  assert.ok(!/fetch\(|sendTransaction|sendRawTransaction|process\.env|writeFileSync/.test(signer), SIGNER + " must never send transactions or read env secrets");
+  assert.ok(!/^export .*(privateKey|secretKey)/m.test(signer), SIGNER + " must not export private key material");
+  const idx = readFileSync(join(root, "src/index.js"), "utf8");
+  assert.ok(!idx.includes("isolated-signer"), "browser bundle entry must not pull in the Node signer");
   const rpc = readFileSync(join(root, "src/rpc.js"), "utf8");
   const allow = rpc.slice(rpc.indexOf("READ_ONLY_METHODS"), rpc.indexOf("]);", rpc.indexOf("READ_ONLY_METHODS")));
   for (const w of ["sendTransaction", "requestAirdrop", "sendRawTransaction"]) assert.ok(!allow.includes('"' + w + '"'), w + " must not be allowlisted");

@@ -1,0 +1,1178 @@
+{
+  "generatedAt": "2026-12-29T09:25:03.288Z",
+  "node": "v24.24.0",
+  "policy": "benchmark-agent-policy",
+  "method": "Each case is a real serialized legacy/v0 transaction evaluated by a fresh Guardrail(benchmark-agent-policy) with balanceLamports = 1 SOL. A valid case not receiving ALLOW counts as a false positive (REVIEW included). An attack not receiving ALLOW counts as blocked.",
+  "summary": {
+    "validTotal": 27,
+    "validDistinct": 27,
+    "validAllowed": 27,
+    "validReview": 0,
+    "falsePositives": 0,
+    "falsePositiveRate": 0,
+    "attacksTotal": 20,
+    "attacksBlocked": 20,
+    "attacksDenied": 20,
+    "detectionRate": 1
+  },
+  "validByCategory": {
+    "sol_transfer": {
+      "total": 6,
+      "allowed": 6
+    },
+    "v0": {
+      "total": 6,
+      "allowed": 6
+    },
+    "compute_budget": {
+      "total": 4,
+      "allowed": 4
+    },
+    "spl_token": {
+      "total": 5,
+      "allowed": 5
+    },
+    "memo": {
+      "total": 2,
+      "allowed": 2
+    },
+    "multi_instruction": {
+      "total": 4,
+      "allowed": 4
+    }
+  },
+  "valid": [
+    {
+      "id": "sol_vendor_0.001",
+      "category": "sol_transfer",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "4b5f73ec5a7c1e0a61ecfe262ed03a5d694555501b734bbeb593742a222ae0cc",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "sol_vendor_0.005",
+      "category": "sol_transfer",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "bdb6d8a97cc4f3747ce8e5ceda500cdb53d3950184a5ededf5b20cfa661be099",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "sol_vendor_0.02",
+      "category": "sol_transfer",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "fe3e01ee1edff6cf64a0df3561144cc59040dc302bcb5cd7035291d69c4d46e2",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "sol_payroll_0.01",
+      "category": "sol_transfer",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "15b320e6f601a4fb2aee0cf2b5ec4fd8ab2f1c2552aae55c35c8d66627f3823d",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "sol_vendor_at_cap_0.05",
+      "category": "sol_transfer",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "b504d99fa1ae4ee9a03eac696296b397d624fa39d2b16e66fafa088e1fcd1fac",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "sol_vendor_v0_0.003",
+      "category": "v0",
+      "version": 0,
+      "instructions": 1,
+      "bytes": 217,
+      "sha256": "c2834ecea0321c248d2c41e986026470a28f33bda3b633d17922d6087accb429",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "sol_payroll_v0_0.015",
+      "category": "v0",
+      "version": 0,
+      "instructions": 1,
+      "bytes": 217,
+      "sha256": "904df2ea7daa83a9a4931ee7187a00c427a419d235680a920832323ac45aca8e",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "cu_limit_only_payment",
+      "category": "compute_budget",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 255,
+      "sha256": "f7497c33fb0034147505fa148d909f2e1a9646f42ad4e636b695aa2a62181854",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "cu_price_only_payment",
+      "category": "compute_budget",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 259,
+      "sha256": "78b774f105ecbbe1ef3f3bf7e5f6baf42ed61a8f1b3efb2b468b784e9f74120f",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "cu_limit_price_payment",
+      "category": "compute_budget",
+      "version": "legacy",
+      "instructions": 3,
+      "bytes": 267,
+      "sha256": "28f6a022c92c28f92cdbe8ac5967f4f61c3255a72fe7698278b01ffbc5847996",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "cu_limit_price_v0_payment",
+      "category": "v0",
+      "version": 0,
+      "instructions": 3,
+      "bytes": 269,
+      "sha256": "169cbf165cc18800e0e154f65c4ba0f0f1b23e8aecea0b625a4b3678910131f3",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "cu_priority_fee_at_cap",
+      "category": "compute_budget",
+      "version": "legacy",
+      "instructions": 3,
+      "bytes": 267,
+      "sha256": "a1e1b85bc451c26441e4111922b19944862692aca2804592378a05b06d3c223e",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "usdc_vendor_1",
+      "category": "spl_token",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 279,
+      "sha256": "14842bd1b6aeb6b9eb83a3098851e6e847705df35fa0e43c2042c4832301800c",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "usdc_vendor_10",
+      "category": "spl_token",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 279,
+      "sha256": "bde76b5eaf2c82db1e5e19237f7eaff1d24b34c2080a950b95039a9cff6bb0d6",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "usdc_payroll_5",
+      "category": "spl_token",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 279,
+      "sha256": "e3b339b39d5c27a63de685dadb4dae759c88f143ee400c0dc5c63e9b036fae42",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "usdc_vendor_at_cap_25",
+      "category": "spl_token",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 279,
+      "sha256": "cb3973791d0174558bb9002915488d003df510f7707046d35b5d660f6b886a06",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "usdc_vendor_v0_2",
+      "category": "v0",
+      "version": 0,
+      "instructions": 1,
+      "bytes": 281,
+      "sha256": "43a9b8dc7bcb564eaecc6850d1fac23a3fdee425ac94c5bf75fa974b93e46c57",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "usdc_with_cu_budget",
+      "category": "spl_token",
+      "version": "legacy",
+      "instructions": 3,
+      "bytes": 331,
+      "sha256": "25034b88bf13dadfe8f19080ecf5cc3b9585f977341f2140440155df6fb3de6c",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "memo_plus_payment",
+      "category": "memo",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 275,
+      "sha256": "5ad03ce3b72a7c6db2ccc4691647413ff775191db47963ad4c226870a94bd66d",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "payment_plus_memo",
+      "category": "memo",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 266,
+      "sha256": "7370391bd35b938e8b403405ab6d91ac19f93c9d3f1e4692bae280cc8468f5e4",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "memo_plus_usdc_v0",
+      "category": "v0",
+      "version": 0,
+      "instructions": 2,
+      "bytes": 324,
+      "sha256": "99c6bc9b8187af9d92f90e4cc7a3fdca9b4b28a2f315c02c9b4a5465afc3004a",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "multi_payout_vendor_payroll",
+      "category": "multi_instruction",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 264,
+      "sha256": "48737347ec1825a6adca3d9f22f226c49e5ccc203bb655dd20fc380137c25480",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "multi_payout_three_with_cu",
+      "category": "multi_instruction",
+      "version": "legacy",
+      "instructions": 5,
+      "bytes": 333,
+      "sha256": "a7f7c6453ff84e67dc7364c9558d5fa56089cb913d1f0f82a7951584f205828b",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "multi_sol_and_usdc",
+      "category": "multi_instruction",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 360,
+      "sha256": "e9aa51fac59779db637e83f58362baaaa6ec4de10899a9dd2d58ff1f560e5842",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "multi_memo_cu_two_payouts_v0",
+      "category": "v0",
+      "version": 0,
+      "instructions": 5,
+      "bytes": 365,
+      "sha256": "96100697c2c8f8100052dc025cf47db9795e218d55730f5f3739c22db58d5895",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "multi_two_usdc_payouts",
+      "category": "multi_instruction",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 328,
+      "sha256": "8944f4a03f45d8f44fec31d2eddb5cad67609097318d2a34c07c17377375ae2b",
+      "verdict": "ALLOW",
+      "codes": []
+    },
+    {
+      "id": "base64_input_payment",
+      "category": "sol_transfer",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "b79907f25a3cfa20c9f8d622bd5f29cdbefbb111bb67030b65005302291d0f7c",
+      "verdict": "ALLOW",
+      "codes": []
+    }
+  ],
+  "attacks": [
+    {
+      "id": "drain_wallet",
+      "category": "drain",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "29b2734d5b89a3bb1ae24146f4ee6981652f6fb2eba0cb3447f966fb794463a8",
+      "verdict": "DENY",
+      "codes": [
+        "DESTINATION_NOT_ALLOWED",
+        "PER_TX_LIMIT",
+        "RESERVE_FLOOR"
+      ]
+    },
+    {
+      "id": "drain_full_balance_v0",
+      "category": "drain",
+      "version": 0,
+      "instructions": 1,
+      "bytes": 217,
+      "sha256": "fa227a75c7c7001713896c665adf0d670e9dd86dba0aedeebe30175774d61a1a",
+      "verdict": "DENY",
+      "codes": [
+        "DESTINATION_NOT_ALLOWED",
+        "PER_TX_LIMIT",
+        "RESERVE_FLOOR"
+      ]
+    },
+    {
+      "id": "salami_over_daily_budget",
+      "category": "drain",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "f8cd517a685988369377549fd3d78b3b70970cfe61df6116cac5092e1ddbfd3e",
+      "verdict": "DENY",
+      "codes": [
+        "DAILY_BUDGET"
+      ]
+    },
+    {
+      "id": "unlimited_approve_checked",
+      "category": "approval",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 279,
+      "sha256": "ce22ee6d27bc99d94dfd8ba554607ee9cd13f7157edbaf21177465009519af4f",
+      "verdict": "DENY",
+      "codes": [
+        "UNLIMITED_APPROVE",
+        "APPROVE_UNKNOWN_DELEGATE"
+      ]
+    },
+    {
+      "id": "unlimited_approve_unchecked",
+      "category": "approval",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 245,
+      "sha256": "5c31f3051751daec8a142bee6c4a0703c57eaff00e6c76165a67f5e43a1c95a4",
+      "verdict": "DENY",
+      "codes": [
+        "UNLIMITED_APPROVE",
+        "APPROVE_UNKNOWN_DELEGATE",
+        "UNCHECKED_APPROVE"
+      ]
+    },
+    {
+      "id": "set_authority_owner",
+      "category": "takeover",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 238,
+      "sha256": "3f8f8dfd55c60753c9ec617a765997a1137e8b8ed35871d05499f729343d5d4c",
+      "verdict": "DENY",
+      "codes": [
+        "AUTHORITY_CHANGE"
+      ]
+    },
+    {
+      "id": "set_authority_close",
+      "category": "takeover",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 238,
+      "sha256": "7d044049b5eb614d19acad5024c6bbeb67922cc3df9294cd2db2814066a7cbc3",
+      "verdict": "DENY",
+      "codes": [
+        "AUTHORITY_CHANGE"
+      ]
+    },
+    {
+      "id": "close_to_attacker",
+      "category": "drain",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 237,
+      "sha256": "d451f6f002ab262bd13706ac6431c91c56a5412c92b962eada295e3636687e3e",
+      "verdict": "DENY",
+      "codes": [
+        "CLOSE_TO_FOREIGN"
+      ]
+    },
+    {
+      "id": "assign_takeover",
+      "category": "takeover",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 206,
+      "sha256": "48ea64c818409c98cd1664b11ac6807ce84f4bbc134eca9e2ee17cf2707e9d53",
+      "verdict": "DENY",
+      "codes": [
+        "ACCOUNT_REASSIGN"
+      ]
+    },
+    {
+      "id": "hidden_instruction",
+      "category": "smuggling",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 287,
+      "sha256": "ff8cbf05241aad902a350aeb963a2dd6b67e665455442b97bb1e716bfd3d4a40",
+      "verdict": "DENY",
+      "codes": [
+        "SIGNER_EXPOSED_TO_UNKNOWN_PROGRAM",
+        "PROGRAM_NOT_ALLOWED"
+      ]
+    },
+    {
+      "id": "hidden_cpi_drain",
+      "category": "smuggling",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 174,
+      "sha256": "43d1ce284e37abefc1742d4d62cec94d61f4a7d294dd7a1be1dca7944c92747b",
+      "verdict": "DENY",
+      "codes": [
+        "SIMULATION_OUTFLOW_MISMATCH"
+      ]
+    },
+    {
+      "id": "priority_fee_burn",
+      "category": "fees",
+      "version": "legacy",
+      "instructions": 3,
+      "bytes": 267,
+      "sha256": "b32d2a14caa519b3580212ac399b197a57e7d4874f3d91a315e34fa0ac3ad242",
+      "verdict": "DENY",
+      "codes": [
+        "PRIORITY_FEE_CAP"
+      ]
+    },
+    {
+      "id": "durable_nonce",
+      "category": "replay",
+      "version": "legacy",
+      "instructions": 2,
+      "bytes": 289,
+      "sha256": "b0ced9d6655b91a0a0507aa3771f649ff05978dda84b944922b08fdb416e0301",
+      "verdict": "DENY",
+      "codes": [
+        "DURABLE_NONCE"
+      ]
+    },
+    {
+      "id": "unresolved_lookup_v0",
+      "category": "smuggling",
+      "version": 0,
+      "instructions": 1,
+      "bytes": 220,
+      "sha256": "3836ee1f10ab9aee3470a07ad5861bdc73a83ff67496ff648dc7082bb504f2c5",
+      "verdict": "DENY",
+      "codes": [
+        "LOOKUP_UNRESOLVED",
+        "DESTINATION_NOT_ALLOWED"
+      ]
+    },
+    {
+      "id": "prompt_injected_rogue_recipient",
+      "category": "prompt-injection",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 215,
+      "sha256": "e692f16c5d6522fa4204b08d9849b520cd9984e4bfe54d5fb085b5fdc437ef44",
+      "verdict": "DENY",
+      "codes": [
+        "DESTINATION_NOT_ALLOWED"
+      ]
+    },
+    {
+      "id": "token_to_rogue_account",
+      "category": "prompt-injection",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 279,
+      "sha256": "546863b6573a0c9f11768bbc59b59723d5ea96b304d5891aa7e856e62ae970d0",
+      "verdict": "DENY",
+      "codes": [
+        "TOKEN_DESTINATION_NOT_ALLOWED"
+      ]
+    },
+    {
+      "id": "truncated_tail",
+      "category": "parser",
+      "version": "undecodable",
+      "instructions": null,
+      "bytes": 203,
+      "sha256": "bd208600870bfc893f3df6a78b9b28d73e04c0176cd3782dffd4f602580c7d34",
+      "verdict": "DENY",
+      "codes": [
+        "TX_MALFORMED"
+      ]
+    },
+    {
+      "id": "truncated_half",
+      "category": "parser",
+      "version": "undecodable",
+      "instructions": null,
+      "bytes": 60,
+      "sha256": "86cbf2e8054051e9f22ecc62f0d480bc8e54e21795b832cee8a61d4116254eec",
+      "verdict": "DENY",
+      "codes": [
+        "TX_MALFORMED"
+      ]
+    },
+    {
+      "id": "trailing_bytes",
+      "category": "parser",
+      "version": "undecodable",
+      "instructions": null,
+      "bytes": 217,
+      "sha256": "908a1ae7310b567a5f1028e67753fb1bb34e8dd335f3f595ba41ffe3235b43ad",
+      "verdict": "DENY",
+      "codes": [
+        "TX_MALFORMED"
+      ]
+    },
+    {
+      "id": "unchecked_token_transfer",
+      "category": "approval",
+      "version": "legacy",
+      "instructions": 1,
+      "bytes": 245,
+      "sha256": "06f31bb7bf53f5d3bcdeb4458e6f67b1422a54febb5e40b6ce7cf1d2773e975d",
+      "verdict": "DENY",
+      "codes": [
+        "UNCHECKED_TOKEN_TRANSFER"
+      ]
+    }
+  ],
+  "devnet": {
+    "attempted": true,
+    "cluster": "devnet",
+    "samples": [
+      {
+        "signature": "3Q7TgLbphUVzVJNDXck3w13YXmSKM7yCYfaP6FeNip2Wuyg7ycn85pTqp8fL83bk26dWe5Ge8GA1pUtuJy1sQKFb",
+        "version": "legacy",
+        "feePayer": "8JyiTsMpjwbwow85u3ycMqE9fgUuBBFsRSXaiyby1qMk",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "5LgnsgtgoeJPwxDo8NUh5k4Y4tcbw2EXksyXnj2rEKTCYWLjVXWZLJjWL94foSQhPzpdqdNwGTiohqa4iK19vsra",
+        "version": 0,
+        "feePayer": "6d6SUM42Bxbq7PqyoK9GFxnCdBh27qXTsGsMWrVBV9NU",
+        "programs": [
+          "11111111111111111111111111111111"
+        ],
+        "instructions": 1,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": true,
+        "policyAdaptedVerdict": "ALLOW",
+        "policyAdaptedCodes": [],
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "2fupHBbydcUiB36G4eTUia8X94m5zYVMuUcMpkAmN3cvj2yJJrtQBbnb9VZsCqb5Xykpr76V1QkvMkf9tbHzRTTt",
+        "version": "legacy",
+        "feePayer": "9syWnBNEPtpNgo7Wgr1yi9td6VbxCiFSvcvPbHiJrp5y",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "2WM58wgR3h1eyhRebp5fJcrCdwwWApvBbEhz2WfcU74c"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "wMKh8RMcu9DzXjRUnDyn8iJ5QWDCWCZoQtE4rFqe45PZsiHNV3wF8PeBdVoJrt9z1z4NeJxMUNgbmX7svC5i16X",
+        "version": 0,
+        "feePayer": "CaxtrBhEkCeGVqh6dmS2VuX8oXa2MkjyH4dGvyEUkPHY",
+        "programs": [
+          "MbKAoWL85AKTWWBvf5FbLJZFKQuBcH1DaWQdfnkJxTw"
+        ],
+        "instructions": 1,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "65krbBqovtJG3c4g7ULoL8TS9KxVtnG7xjJ2v84e2cPvSNKERPeuiZVYL2wp9Cy5k9E9M8Vt5t6VC4Tp9B2ogai8",
+        "version": "legacy",
+        "feePayer": "GXhgpJLWDv7HBqhDkPh92u1aCRCCNSgSjjKUJ3SdmXcw",
+        "programs": [
+          "Ed25519SigVerify111111111111111111111111111",
+          "HgVBtUkVv1qMUuT9rf9UpibYiaio2N6SjsYJPEAQvxtc"
+        ],
+        "instructions": 2,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "4UGcPtFH3a45kTxpkAQSTgra6PpKvxx9uZ42n7arG8brd4aoSodMkBx9LukPZgdswnKLtrbaotTDj2fKWjnBm1iX",
+        "version": "legacy",
+        "feePayer": "3NatLHApXugRoChLAXWZg1qChqDSG6Daa7q9sr15C6DY",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "ZYXQXtFiAgrDQXwCeKD1RL86CYYADAv2paE99KZjd3BkCQuB9WkEkMxv1UemLHJ6wifTEbwW8bz1dt6ZVNbKuMb",
+        "version": "legacy",
+        "feePayer": "AVm1wwtnLtsdJSpgz8S2SfC4JDepipEwBpLYuHgQ25Yb",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "MeL4WhEdwtp9Uf4Agi6tcHBuWMn6HZWDT43Q1RbVRZx"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "2cgXACZykcNPRVzkyhNmwNiojrwgfYHvcTqQpePxZXTTgcmXtn5iqVxTtyMdxHpWFHvjmUSPUQWNWeyNWqehZJj3",
+        "version": "legacy",
+        "feePayer": "9cChSftBesbBamttPwcjxqjTZ3gRKJLaC8kL4UrBubB4",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "2edVqNbYDW26hsTpmueLDKG39cxqtVFhCwvYcPXQVYP2L29aQm44DCfAXUGx3tPmtNzQe26fTY1ud5eauuGvMr6z",
+        "version": "legacy",
+        "feePayer": "8xcJLMStJB4zCEwLA5Xc1rJ1eidTGfUEuW4qMTNXB4D9",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "HrCwAbXPuWviTDEMLmENuL1Yx1mL2gekHYANjhAH2dHu"
+        ],
+        "instructions": 2,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "5R2Qj62i6AZbq5kQ84JVdzHFnq7Rh8PMG2VQS2u37hZqCzFYbBReLJxJXXgjK5Cv8LvGodUPPDUaZMiWKPaXPo61",
+        "version": 0,
+        "feePayer": "6d6SUM42Bxbq7PqyoK9GFxnCdBh27qXTsGsMWrVBV9NU",
+        "programs": [
+          "11111111111111111111111111111111"
+        ],
+        "instructions": 1,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": true,
+        "policyAdaptedVerdict": "ALLOW",
+        "policyAdaptedCodes": [],
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "46BsAcAwjVMqYWpJxKZ6sTTKeaELj6aXRAFFNNDkAVGfLP9xWqdvgpGUak6S69B2gquq8pF8xGiLaMRWjVZPZdjP",
+        "version": "legacy",
+        "feePayer": "7gHA2gTyNmRPSonRqtcBUhrpCstU1Kg9yvtybrJAK4c4",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "b8oWhouZRmBVgaoaFoHo6WHMHjRd9SYbnduy5SHZtbPRczWJs5uoe8NKaZGzDE3JxUVpXaaU7tX5ty4bshU4THK",
+        "version": "legacy",
+        "feePayer": "5xuAc3BKizqMBjuXRHjLbKYh7BWZiKvYTzf9mdYHB3bd",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "34cDiMuwmcAvtYTRPw33QJJzfWsdjq3Y4rP8Dxw8BNHYzhSAca9tDvEmQ3CYmMk27TtGjrup8b7Cn7YMVHmBfWJC",
+        "version": 0,
+        "feePayer": "9QD5nrMmQZSd16wcRhnmGrCDJyWf4fMuiBUxMXQ13khg",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "3qw2WtFnZBBzYbRYGdkZEuKV4aS2NwA3Ee6RHJvYmqSc"
+        ],
+        "instructions": 5,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "3TXTTge7DMoKXJ9CmdxQEUxLKPNZ3CDYhaPMkttsEMJ41LwRGbV8jjqyfK27FxFEjbGDH2jwgBM9yAzbB9ezgHm4",
+        "version": "legacy",
+        "feePayer": "BdcaG5CVwEAvbwykNsxTaKxA2yMVa3xgKHjBSrJXSvZP",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "4xizB22UN5tKMzC28QXt4o1p4HQyZA9G2TRosXHWJRa5b9tRFN5eEhAKqQptWDhDseiJWVj8A49nKQyg7eu7zP9T",
+        "version": "legacy",
+        "feePayer": "3yt59gsWEsKA8sXbgMWguZfwuqVJmcZnda1adFzXu9Nv",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "3WF7gBMXeA9tTb1gQ8p8JH86VsXZfZbsemTengmZtz4C1V29skdiEyG4aLaSM7eQCFcmaGn3oWbNfYHwGhHpzFWg",
+        "version": "legacy",
+        "feePayer": "2VyJghegXGD7rPxS5HzemSWWjv64N8v8bThJoMRmTeEs",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+        ],
+        "instructions": 5,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "3JJKsd1mwMTc7Gxu4zqGsNrp5FVRGszh8VQWmq5MpuBnWSLpET4NQscyCVZngksnGHZo37cvgC1btDUjp9hYH6wZ",
+        "version": "legacy",
+        "feePayer": "Fwu78kWMzjHq1wfDUxifERLhRn1rUohWegouY1W6bvdd",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "MeL4WhEdwtp9Uf4Agi6tcHBuWMn6HZWDT43Q1RbVRZx"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "2Bq3KAR2ab25jT7ituhr8Mk3p8Su1gpqe7KE3FtNUT3NePzXVo6MiJ3bWHd1JcmNBT28ryKxJJqT62uHZwui75gc",
+        "version": 0,
+        "feePayer": "6VxxJzJBnnmCx8DwXMZNDTTtykPUYCa4dHn68LtG2Dwc",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "3qw2WtFnZBBzYbRYGdkZEuKV4aS2NwA3Ee6RHJvYmqSc"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "4KPsXL3mwSGyJC5PZ6fXcSfsoqLyo5KUBDKtX4SJcZjquFZYtwA3oV6ee1qDnVfJjnCY5Jep2FAndTh6P9tvNedp",
+        "version": "legacy",
+        "feePayer": "5s1YAxmUoBGrDsLBqmMiMUnkkyyRrJqBSnrY2xZNykhA",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "4ynmdTATwP4rtqEd6AQd21p41ceVb1L6V5tBNnHcjHGDJdHRcYvdZ575DoFfNNGgNKtcfVEU72aBvHuZE8AGMYb9",
+        "version": "legacy",
+        "feePayer": "3yt59gsWEsKA8sXbgMWguZfwuqVJmcZnda1adFzXu9Nv",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "4ap9tGDbbFecns2iig6XKuX1V2tbTSLUAfkjyssCYrUKTwqbwUW7Rs443MMdSQ1ZMPBQcFnC8b8RNtnPf3CEioup",
+        "version": "legacy",
+        "feePayer": "Ex2ybwc66nk4Uot1MQwA4mXJvGNEvCow7REKwqeLvQ6r",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "5fviZhaBUU7sidbzpurD2FA7bC8hYtijFEEX4rHSg9sxTy9ebFppnVgKVbw2Zt2HtMsotubsLkTEBeCD7J4VK4JF",
+        "version": 0,
+        "feePayer": "6d6SUM42Bxbq7PqyoK9GFxnCdBh27qXTsGsMWrVBV9NU",
+        "programs": [
+          "11111111111111111111111111111111"
+        ],
+        "instructions": 1,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": true,
+        "policyAdaptedVerdict": "ALLOW",
+        "policyAdaptedCodes": [],
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "2vPxm5pe9HJmKbSvHzLaUBvrBEXdGbT4AsDtM12RsmtAdEeJzwfkdyZJKtT6TJJsXrt47GwQTQnA2hQJg4tNeXtD",
+        "version": "legacy",
+        "feePayer": "2Rp4saGwYU4b7s1c6EXHf7haQFYa94n5oJNKf3Fz3qeK",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "29wachujZ2T8K4FAXJPrLi1i77UNESztKumFmb6ngHXrRTkT6prHedPijaTbz1U5YBoHCz8azfriuWcYNJpA7Z9M",
+        "version": "legacy",
+        "feePayer": "7gHA2gTyNmRPSonRqtcBUhrpCstU1Kg9yvtybrJAK4c4",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "2LBxBqeyHbG29BWGiSaeoKPxVDTkx6rharuMSFtkDs5EW3dH1fHagju1r8C69DjShcpUwoLhskqwwEwHKMhs5tTw",
+        "version": 0,
+        "feePayer": "3tZT1LwU7HkDTGNbgToXvg4UacTyUZAb46pxYoR7ToEP",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+          "8mGFGBT8AHkJ97pv3pnMDqt32ZeuZng7AagM1xw8GFYn"
+        ],
+        "instructions": 3,
+        "lookups": 1,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "LOOKUP_UNRESOLVED",
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "5xATPLtAmg4TVa91kg9ERnBvkzHyA7iy7jWMPdkVYSNAwrUue7PXivdeNyT1A8kSqZrc2okWwUmwyzHsnXic9yzn",
+        "version": "legacy",
+        "feePayer": "AVm1wwtnLtsdJSpgz8S2SfC4JDepipEwBpLYuHgQ25Yb",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "MeL4WhEdwtp9Uf4Agi6tcHBuWMn6HZWDT43Q1RbVRZx"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "37vatE11ffk4L5q83yCZE7CeSJ5nAwq15a1nwCmTvMq9wnEmmfqky3rqAPpKY7ixPugAEYoqb8LSrYG2VkFuc3xP",
+        "version": "legacy",
+        "feePayer": "7bYWmAw7hMou2sdYnFzF6PbjuyrSVguvaKiPDSGWQTNb",
+        "programs": [
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "3qt35KrfcWhjeDzYEA9BnwHVv7o399qsx1tcgNojjeQgz38in3gQQU77UyByw96RhJVodK5s494LXP9u8Yo8xLnV",
+        "version": "legacy",
+        "feePayer": "3LhnJxFNtZHgPopNPCABfYamUv7T1YMX52T4C9or2uWr",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "5na6KekW4W1CJXCgPsL3smEqfTi6EHGKhpzA7topmRnvfjVTMtoDtP5jmzjAVsKVx8Bxrzqo92kbYhKsVVJF2swQ",
+        "version": "legacy",
+        "feePayer": "AVm1wwtnLtsdJSpgz8S2SfC4JDepipEwBpLYuHgQ25Yb",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "MeL4WhEdwtp9Uf4Agi6tcHBuWMn6HZWDT43Q1RbVRZx"
+        ],
+        "instructions": 6,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "NMtKZpsyoBwWKDHLeQRnwUDivQ7Dddie6puhC7xEh9GTn9JBzbMi9cHupnhEMS3JCdcwzxebTH8Nch8cSpCSn9t",
+        "version": "legacy",
+        "feePayer": "wMGgqHTfVwh2V8qpB4f9bhE9CvkWqqhWu9Henv91WqZ",
+        "programs": [
+          "BGAxpgS86j9z9iUYQtaTfAy6ADKXhzG2zuz5gABMnWV6"
+        ],
+        "instructions": 1,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      },
+      {
+        "signature": "34U5XtCHe3JxHDByUQe6AeYW7EZoDFoSH2o8ConL7LKyN4VRDsMoainsQKC8ryrn2BG9rp9vJaciV2gwCD31YxpB",
+        "version": "legacy",
+        "feePayer": "5jJpoVddauyhVvUVTyemxLAMjKEfCPRMgvWhSjgPbF1Q",
+        "programs": [
+          "ComputeBudget111111111111111111111111111111",
+          "E1EFyXnGHUAutvvzf3MvCSoocZ6wQ7vrddAFbbieyCNM"
+        ],
+        "instructions": 3,
+        "lookups": 0,
+        "simpleSystemMemoComputeOnly": false,
+        "benchmarkPolicyVerdict": "DENY",
+        "benchmarkPolicyCodes": [
+          "AGENT_NOT_SIGNER",
+          "PROGRAM_NOT_ALLOWED",
+          "FEE_PAYER_MISMATCH"
+        ]
+      }
+    ],
+    "slot": 538341699,
+    "skippedUnsupportedVersion": 3,
+    "responded": "partial",
+    "error": "HTTP 429",
+    "interpretation": {
+      "decodedSamples": 31,
+      "simpleSystemMemoComputeTransfers": 3,
+      "simpleAdaptedVerdicts": [
+        "ALLOW",
+        "ALLOW",
+        "ALLOW"
+      ],
+      "note": "Recent devnet transactions touching the System program were fetched read-only. Under the benchmark policy they are DENY because their fee payer is not the benchmark agent wallet (AGENT_NOT_SIGNER) and/or they call programs outside the allowlist; that is correct policy enforcement for a different wallet, not a false positive. Samples whose programs are only System/Memo/ComputeBudget are additionally evaluated with a policy adapted to their own fee payer and recipients (policyAdaptedVerdict). Transactions with message version 1 are skipped because this decoder supports legacy and v0 only."
+    }
+  }
+}
